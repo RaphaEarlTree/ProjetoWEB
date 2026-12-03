@@ -1,0 +1,111 @@
+COMO RODAR O PROJETO  (PHP + MySQL)
+
+O que o projeto precisa:
+  - XAMPP instalado (https://www.apachefriends.org) — que já traz Apache, PHP e MySQL
+  - Nada mais. Não usa Node, React, Composer nem internet para funcionar.
+
+
+PASSO 1 — Colocar a pasta no lugar certo
+
+Descompacte o ZIP e copie a pasta "ProjetoWEB" para dentro do htdocs do XAMPP:
+
+  Windows ........ C:\xampp\htdocs\ProjetoWEB
+  Linux / macOS .. /opt/lampp/htdocs/ProjetoWEB
+
+(o htdocs é a pasta que o Apache publica; o nome da pasta vira o endereço do site)
+
+
+PASSO 2 — Ligar o Apache e o MySQL
+
+Abra o painel do XAMPP e clique em "Start" em:
+  - Apache
+  - MySQL
+
+Os dois precisam ficar com o status "Running". (ProFTPD pode ficar parado.)
+
+
+PASSO 3 — Criar o banco de dados
+
+1. Abra no navegador:  http://localhost/phpmyadmin
+2. Clique na aba "Importar"
+3. Em "Escolher arquivo", selecione:
+      ProjetoWEB/sql/banco.sql
+4. Clique em "Executar" (botão no fim da página)
+
+Isso cria o banco "projetoweb" com as 6 tabelas e os dados de exemplo
+(8 produtos, 3 clientes e 3 compras já no histórico).
+
+Alternativa pelo terminal:
+   C:\xampp\mysql\bin\mysql -u root < caminho\ProjetoWEB\sql\banco.sql
+
+
+PASSO 4 — Abrir o site
+
+   http://localhost/ProjetoWEB/
+
+Se a pasta tiver outro nome, use esse nome no endereço (ex.: /projetoweb).
+
+
+PAINEL DO ADMINISTRADOR (cadastro de produtos)
+
+   http://localhost/ProjetoWEB/admin/
+   e-mail: demo@nexus.test
+   senha:  123456
+
+   No painel voce cadastra, edita e desativa produtos. A foto enviada e salva
+   em img/produtos. Se o upload der erro de permissao, libere a pasta:
+       chmod 777 img/produtos
+
+
+LOGIN DE TESTE (cliente da loja)
+
+   e-mail: demo@nexus.test
+   senha:  123456
+
+Também existem bruno@nexus.test e carla@nexus.test, com a mesma senha.
+
+
+TELAS DO TRABALHO
+
+   http://localhost/ProjetoWEB/                  Home
+   http://localhost/ProjetoWEB/cadastro.php      Cadastro de usuário
+   http://localhost/ProjetoWEB/produto.php?id=1  Produto (o carrinho é um popup)
+
+
+SE ALGO DER ERRADO
+
+  "Erro ao conectar no banco"
+      O MySQL não está rodando (passo 2) ou o banco não foi importado (passo 3).
+
+  "403 Forbidden"
+      A pasta não está dentro do htdocs, ou o Apache está sem permissão de leitura.
+
+  "404 Not Found"
+      O nome da pasta no endereço está diferente do nome real.
+
+  Página sem estilo
+      O navegador guardou o CSS antigo: recarregue com Ctrl + Shift + R.
+
+  MySQL não inicia
+      Já existe outro MySQL usando a porta 3306. Pare o outro serviço ou
+      feche o XAMPP e abra de novo como administrador.
+
+
+CONFIGURAÇÃO DO BANCO
+
+O arquivo conexao.php usa o padrão do XAMPP:
+
+   servidor = "localhost"
+   usuário  = "root"
+   senha    = ""
+   banco    = "projetoweb"
+
+Se o MySQL do computador tiver senha, basta preencher a variável $senha
+em conexao.php (linha 10).
+
+
+IMPORTANTE
+
+O arquivo sql/banco.sql começa apagando as tabelas (DROP TABLE) para poder ser
+importado várias vezes. Se você já tiver cadastros feitos pelo site e importar
+de novo, eles serão substituídos pelos dados de exemplo.
